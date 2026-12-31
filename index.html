@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Minecraft MOTD designer | Heapdumb</title>
+<meta name="description" content="Design the text for your Minecraft server list: colors, gradients, server icon and a live preview. Free, and everything stays in your browser.">
+<link rel="canonical" href="https://motd.heapdumb.de/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Heapdumb">
+<meta property="og:title" content="Minecraft MOTD designer">
+<meta property="og:description" content="Design the text for your Minecraft server list: colors, gradients, server icon and a live preview. Free, and everything stays in your browser.">
+<meta property="og:url" content="https://motd.heapdumb.de/">
+<meta property="og:image" content="https://motd.heapdumb.de/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FF6A45">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="band"><div class="in">
+<nav aria-label="Main"><a class="logo" id="home" href="https://heapdumb.de/"><img src="favicon.svg" alt="">Heapdumb</a><a id="projects" href="https://heapdumb.de/projects.html" data-k="navProjects">Projects</a><a href="https://discord.gg/VXWcBRu4Sj">Discord</a><a href="https://github.com/heapdumb">GitHub</a>
+<button class="lang" id="lang" type="button" role="switch" aria-checked="true" aria-label="English">
+<span class="de"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M0 0h24v16H0z"/><path fill="#D00" d="M0 5.33h24V16H0z"/><path fill="#FFCE00" d="M0 10.67h24V16H0z"/></svg>DE</span><i></i>
+<span class="en"><svg viewBox="0 0 24 16" aria-hidden="true"><path fill="#012169" d="M0 0h24v16H0z"/><path stroke="#fff" stroke-width="3.2" d="M0 0l24 16M24 0L0 16"/><path stroke="#C8102E" stroke-width="1.3" d="M0 0l24 16M24 0L0 16"/><path stroke="#fff" stroke-width="5.3" d="M12 0v16M0 8h24"/><path stroke="#C8102E" stroke-width="3.2" d="M12 0v16M0 8h24"/></svg>EN</span></button>
+<button class="theme" id="theme" type="button"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg></button></nav>
+</div></header>
+
+<main class="band"><div class="in">
+<div class="page"><h1 data-k="h1">MOTD designer</h1><p data-k="intro">The MOTD is the text below your server name in the Minecraft server list.</p></div>
+
+<div class="stage"><canvas id="preview" role="img"></canvas></div>
+<p class="alert" id="wide" role="status" hidden></p>
+
+<section class="work" aria-labelledby="textlabel">
+<div class="top"><label id="textlabel" for="text" data-k="textLabel">Your text, two lines</label>
+<div class="row"><button class="btn line small" type="button" id="undo" data-k="undo">Undo</button><button class="btn line small" type="button" id="redo" data-k="redo">Redo</button></div></div>
+<div class="field"><pre id="painted" aria-hidden="true"></pre><textarea id="text" rows="2" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="hint"></textarea></div>
+<p class="soft" id="hint" data-k="hint">Select a part to change only that part. Without a selection, a click changes everything.</p>
+
+<div class="tools">
+<div class="group"><h2 data-k="colorH">Color</h2><div class="swatches" id="colors"></div>
+<div class="row"><label class="pick"><input type="color" id="custom" value="#ff6a45"><span data-k="custom">Own color</span></label><button class="btn line small" type="button" id="plain" data-k="plain">Remove all styles</button></div></div>
+<div class="group"><h2 data-k="gradientH">Gradient</h2><div class="row"><span class="stops" id="stops"></span><button class="round" type="button" id="more">+</button><button class="round" type="button" id="less">−</button><button class="btn small" type="button" id="blend" data-k="blend">Apply</button></div></div>
+<div class="group"><h2 data-k="styleH">Style</h2><div class="row" id="formats"></div></div>
+<div class="group"><h2 data-k="centerH">Center</h2><div class="row"><button class="btn line small" type="button" id="center0" aria-pressed="false" data-k="line1">Line 1</button><button class="btn line small" type="button" id="center1" aria-pressed="false" data-k="line2">Line 2</button></div></div>
+</div>
+</section>
+
+<section class="half">
+<div><h2 data-k="iconH">Server icon</h2><p class="soft" data-k="iconP">Any picture works. We cut it to 64 × 64 pixels. Put the file next to server.properties.</p>
+<div class="row"><button class="btn line small" type="button" id="pick" data-k="iconPick">Choose a picture</button><a class="btn small" id="iconfile" download="server-icon.png" data-k="iconSave" hidden>Download server-icon.png</a><button class="btn line small" type="button" id="iconoff" data-k="iconOff" hidden>Remove</button></div>
+<input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden><p class="alert" id="iconbad" role="alert" hidden></p></div>
+<div><h2 data-k="exampleH">Examples</h2><p class="soft" data-k="exampleP">They replace your text. You can undo that.</p><div class="row" id="examples"></div></div>
+</section>
+
+<section class="out" aria-labelledby="outh"><h2 id="outh" data-k="outH">Put it on your server</h2>
+<div class="tabs" role="tablist" aria-labelledby="outh"><button type="button" role="tab" id="tab-properties" aria-controls="panel">server.properties</button><button type="button" role="tab" id="tab-mini" aria-controls="panel">MiniMessage</button><button type="button" role="tab" id="tab-and" aria-controls="panel" data-k="tabAnd">&amp; codes</button></div>
+<div id="panel" role="tabpanel" tabindex="-1"><p class="soft" id="how"></p><div class="code"><code id="code" tabindex="0"></code></div>
+<div class="row"><button class="btn" type="button" id="copy" data-k="copy">Copy</button></div>
+<div class="alert" id="hex" hidden><p id="hextext"></p><button class="btn line small" type="button" id="simple" data-k="simple">Use only the 16 colors</button></div></div>
+</section>
+
+<section class="half">
+<div><h2 data-k="shareH">Show it to others</h2><p class="soft" data-k="shareP">The link contains your text, but not your icon.</p><div class="row"><button class="btn line small" type="button" id="share" data-k="share">Copy link</button><button class="btn line small" type="button" id="picture" data-k="picture">Save as picture</button></div></div>
+<div><h2 data-k="importH">You already have a MOTD?</h2><form id="import"><label class="soft" for="old" data-k="importP">Paste it here, for example the line from server.properties.</label><div class="row"><input type="text" id="old" autocomplete="off" spellcheck="false"><button class="btn line small" type="submit" data-k="importGo">Load</button></div></form></div>
+</section>
+<p class="toast" id="toast" role="status"></p>
+</div></main>
+
+<footer class="band"><div class="in"><span data-k="foot">Heapdumb. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</span><p class="legal"><a id="imprint" href="https://heapdumb.de/impressum.html" data-k="imprint">Legal notice</a><a id="privacy" href="https://heapdumb.de/datenschutz.html" data-k="privacy">Privacy</a></p></div></footer>
+<script src="js/language.js"></script>
+<script src="js/text.js"></script>
+<script src="js/font.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
