@@ -23,7 +23,7 @@ const keyed = [...document.querySelectorAll('[data-k]')], EN = Object.fromEntrie
 function setLang(next) {
     lang = document.documentElement.lang = next;
     for (const e of keyed) e.textContent = (lang === 'de' && DE[e.dataset.k]) || EN[e.dataset.k];
-    for (const [id, page] of [['home', ''], ['projects', 'projects.html'], ['imprint', 'impressum.html'], ['privacy', 'datenschutz.html']]) $(id).href = `https://heapdumb.de/${page}?lang=${lang}`;
+    for (const [id, page] of [['home', ''], ['projects', 'projects'], ['imprint', 'impressum'], ['privacy', 'datenschutz']]) $(id).href = `https://heapdumb.de/${page}?lang=${lang}`;
     $('lang').setAttribute('aria-checked', lang === 'en');
     listeners.forEach(run => run());
 }
